@@ -168,6 +168,8 @@ export default function Invoice() {
               <div>
                 <div style={labelStyle}>Prestataire</div>
                 <div style={{ fontWeight: 700, color: '#0f172a', fontSize: 15 }}>EduKaraib — Jojo Empire</div>
+                {/* Nom de l'EI obligatoire sur une facture ; c'est le SEUL endroit du site où il figure (décision de Joseph, 26/11/2026) */}
+                <div style={{ fontSize: 13, color: '#475569' }}>Joseph Twizeyimana, entrepreneur individuel (EI)</div>
                 <div style={{ fontSize: 13, color: '#475569', lineHeight: 1.6 }}>
                   SIRET : 105 341 036 00017 · APE : 6202A<br />
                   edukaraib.com · contact@edukaraib.com
@@ -238,7 +240,7 @@ export default function Invoice() {
             {/* Pied de page — mentions legales */}
             <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid #f1f5f9', fontSize: 11, color: '#94a3b8', textAlign: 'center', lineHeight: 1.7 }}>
               <div>
-                EduKaraib — Jojo Empire · SIRET 105 341 036 00017 · APE 6202A
+                EduKaraib — Jojo Empire · Joseph Twizeyimana EI · SIRET 105 341 036 00017 · APE 6202A
               </div>
               <div>
                 <a href="https://edukaraib.com" style={{ color: '#00804B', textDecoration: 'none' }}>edukaraib.com</a>

@@ -9,7 +9,7 @@ const SECTIONS = [
     titre: '1. Éditeur du site',
     contenu: (
       <ul>
-        <li><strong>Exploitant</strong> : Joseph Twizeyimana, entrepreneur individuel (EI), nom commercial <strong>Jojo Empire</strong>.</li>
+        <li><strong>Exploitant</strong> : <strong>Jojo Empire</strong>, entrepreneur individuel (EI).</li>
         <li><strong>Marque exploitée</strong> : EduKaraib.</li>
         <li><strong>SIREN</strong> : 105 341 036 — <strong>SIRET</strong> : 105 341 036 00017 — <strong>APE</strong> : 6202A.</li>
         <li><strong>Siège</strong> : Paris, France.</li>
@@ -18,7 +18,7 @@ const SECTIONS = [
           <strong>Contact</strong> :{' '}
           <a href="mailto:contact@edukaraib.com" className="text-sky-600 underline">contact@edukaraib.com</a>
         </li>
-        <li><strong>Directeur de la publication</strong> : Joseph Twizeyimana.</li>
+        <li><strong>Directeur de la publication</strong> : l’exploitant (Jojo Empire, EI).</li>
       </ul>
     ),
   },
