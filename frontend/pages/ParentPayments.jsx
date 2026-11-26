@@ -16,6 +16,8 @@ import { getCampaignCode } from '../lib/bacCampaign';
 import { instantaneEleve } from '../lib/profils';
 import { toast } from 'sonner';
 import { requeteMesCours, concerneUnDe } from '../lib/mesCours';
+import { pubAcceptee } from '../lib/consentement';
+import MentionRetractation from '../components/pay/MentionRetractation';
 
 // Codes à remise fixe -5€ (front) — les autres (codes partenaires) sont validés côté serveur
 const FIXED5_PREFIX = /^(BIENVENUE|AVIS|FILLEUL|PARRAIN)-/;
@@ -449,6 +451,7 @@ export default function ParentPayments() {
           forStudent: row.forStudent,
           packKey: isPackForChild(row.lesson, row.forStudent) ? packKeyForChild(row.lesson, row.forStudent) : null,
           couponCode: couponCodes[`${row.lesson.id}:${row.forStudent}`] || undefined,
+          consentPub: pubAcceptee(),
         }),
       });
 
@@ -553,6 +556,7 @@ export default function ParentPayments() {
             <div className="bg-white p-6 rounded-xl shadow text-gray-500 text-center">Aucun paiement en attente !</div>
           ) : (
             <div className="grid grid-cols-1 gap-4">
+              <MentionRetractation />
               {toPay.map((r) => {
                 const rowKey = `${r.lesson.id}:${r.forStudent}`;
                 return (

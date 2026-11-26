@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
+import { MEDIATEUR } from '../lib/legal';
 
 export default function CGU() {
   useSEO({
@@ -55,7 +57,7 @@ export default function CGU() {
                   <li><a className="anchor-link" href="#cgu-10">10. Modification des CGU</a></li>
                   <li><a className="anchor-link" href="#cgu-11">11. Disponibilité du service</a></li>
                   <li><a className="anchor-link" href="#cgu-12">12. Utilisation par des mineurs</a></li>
-                  <li><a className="anchor-link" href="#cgu-13">13. Loi applicable / au Caraïbe</a></li>
+                  <li><a className="anchor-link" href="#cgu-13">13. Loi applicable, médiation</a></li>
                   <li><a className="anchor-link" href="#cgu-14">14. Contact</a></li>
                 </ol>
                 <style jsx>{`
@@ -166,8 +168,8 @@ export default function CGU() {
               </p>
               <h3>3.3 Gestion des litiges et remboursements</h3>
               <p>
-                En cas de problème, de litige ou de demande de remboursement, EduKaraib met en place un service de
-                médiation et d'assistance afin d'examiner les demandes des utilisateurs. Les remboursements éventuels
+                En cas de problème, de litige ou de demande de remboursement, EduKaraib met en place un service
+                d'assistance afin d'examiner les demandes des utilisateurs (voir aussi la médiation, article 13). Les remboursements éventuels
                 sont traités via Stripe, conformément à ses procédures internes et aux conditions d'utilisation
                 d'EduKaraib. La plateforme se réserve le droit d'intervenir pour suspendre ou clôturer le compte d'un
                 utilisateur en cas de signalement avéré d'abus ou de comportement inapproprié.
@@ -190,7 +192,8 @@ export default function CGU() {
                 Pour chaque cours réservé et payé via la plateforme, EduKaraib perçoit une commission fixe de
                 <strong> 10 €</strong>. Cette commission est prélevée automatiquement avant le versement du solde au
                 professeur. Elle couvre les frais techniques, de maintenance et de fonctionnement. La commission reste
-                acquise à EduKaraib même en cas d'annulation ou de remboursement partiel, sauf exceptions prévues.
+                acquise à EduKaraib même en cas d'annulation ou de remboursement partiel, sauf exceptions prévues, dont le
+                droit de rétractation (article 4.5), qui rembourse la commission.
               </p>
               <h3>4.3 Conditions de remboursement</h3>
               <ul>
@@ -212,6 +215,35 @@ export default function CGU() {
                 Les paiements, remboursements et transferts aux professeurs sont effectués via Stripe, selon les délais
                 et modalités du prestataire. En utilisant la plateforme, les utilisateurs acceptent également les CGU de
                 Stripe.
+              </p>
+              <h3>4.5 Droit de rétractation (familles et élèves)</h3>
+              <p>
+                Lorsque vous réservez en tant que particulier, vous disposez de <strong>14 jours à compter de votre
+                paiement</strong> pour vous rétracter, sans avoir à donner de motif (articles L. 221-18 et suivants du
+                Code de la consommation).
+              </p>
+              <ul>
+                <li>
+                  <strong>Cours pas encore réalisés</strong> : remboursement intégral, commission EduKaraib comprise,
+                  au plus tard 14 jours après votre demande, sur le moyen de paiement utilisé. Pour un pack, le
+                  remboursement porte sur toutes les heures pas encore réalisées.
+                </li>
+                <li>
+                  <strong>Cours réalisés pendant le délai</strong> : en payant, vous demandez que le cours ait lieu à la
+                  date que vous avez choisie, avant la fin du délai. Un cours entièrement réalisé ne peut plus faire
+                  l'objet d'une rétractation (article L. 221-28, 1°). Cette information est rappelée au moment du
+                  paiement.
+                </li>
+                <li>
+                  <strong>Comment faire</strong> : écrivez à{" "}
+                  <a href="mailto:contact@edukaraib.com">contact@edukaraib.com</a> en indiquant le cours concerné
+                  (par exemple : « Je me rétracte de la réservation du cours du … »), ou utilisez la demande de
+                  remboursement de votre espace Paiements. Aucun justificatif n'est demandé pour une rétractation.
+                </li>
+              </ul>
+              <p>
+                Après ces 14 jours, les règles de l'article 4.3 s'appliquent. Ce droit ne concerne pas les
+                professeurs ni les partenaires, qui utilisent la plateforme dans le cadre de leur activité.
               </p>
             </section>
 
@@ -348,8 +380,10 @@ export default function CGU() {
               </p>
               <h3>7.6 Cookies et outils de mesure</h3>
               <p>
-                Des cookies peuvent être utilisés pour améliorer la navigation et mesurer l'audience. Gestion possible via
-                les paramètres du navigateur.
+                Les cookies de mesure d'audience et de publicité ne sont déposés qu'avec votre accord, donné ou refusé
+                dans le bandeau cookies et modifiable à tout moment par le lien « Gérer mes cookies ». Le détail est
+                dans la <Link to="/cookies">politique cookies</Link> et la{' '}
+                <Link to="/privacy">politique de confidentialité</Link>.
               </p>
             </section>
 
@@ -449,16 +483,26 @@ export default function CGU() {
 
             {/* 13 */}
             <section id="cgu-13">
-              <h2>13. Loi applicable et juridiction compétente (au Caraïbe française)</h2>
+              <h2>13. Loi applicable, médiation et juridiction compétente</h2>
               <p>
-                Les présentes CGU sont régies par le <strong>droit français</strong>, applicable en{" "}
-                <strong>au Caraïbe française</strong>. Tout litige relatif à leur interprétation, exécution ou validité
-                relève de la compétence exclusive des <strong>tribunaux du ressort de la Cour d'appel de Cayenne</strong>,
-                sauf disposition légale contraire.
+                Les présentes CGU sont régies par le <strong>droit français</strong>. Tout litige relatif à leur
+                interprétation, exécution ou validité relève des <strong>tribunaux du ressort de la Cour d'appel de
+                Cayenne</strong>, sauf disposition légale contraire. Un consommateur peut toujours saisir, à son choix,
+                la juridiction du lieu où il demeurait lors de la réservation ou de la survenance du fait dommageable
+                (article R. 631-3 du Code de la consommation).
               </p>
               <p>
-                En cas de litige avec un consommateur, un recours gratuit à un dispositif de <strong>médiation de la
-                consommation</strong> est possible, conformément au Code de la consommation.
+                En cas de litige, adressez d'abord une réclamation écrite à{" "}
+                <a href="mailto:contact@edukaraib.com">contact@edukaraib.com</a>. Si elle n'aboutit pas, un consommateur
+                peut recourir gratuitement à un <strong>médiateur de la consommation</strong> (articles L. 611-1 et
+                suivants du Code de la consommation)
+                {MEDIATEUR ? (
+                  <>
+                    {' '}: <strong>{MEDIATEUR.nom}</strong>,{' '}
+                    <a href={MEDIATEUR.site} target="_blank" rel="noopener noreferrer">{MEDIATEUR.site}</a>
+                    {MEDIATEUR.adresse ? <>, {MEDIATEUR.adresse}</> : null}.
+                  </>
+                ) : '.'}
               </p>
             </section>
 

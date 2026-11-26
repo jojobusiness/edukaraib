@@ -12,6 +12,11 @@ const API_VERSION = 'v19.0';
 const sha256 = (v) =>
   v ? crypto.createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex') : undefined;
 
+/** Le payeur a-t-il accepté la publicité (bandeau cookies) ? Sans accord, rien ne part vers Meta. */
+export function capiAutorise(metadata) {
+  return metadata?.consent_pub === '1';
+}
+
 export function capiEnabled() {
   return Boolean(TOKEN && PIXEL_ID);
 }

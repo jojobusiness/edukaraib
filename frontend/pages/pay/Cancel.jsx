@@ -4,6 +4,8 @@ import DashboardLayout from '../../components/DashboardLayout';
 import { auth, db } from '../../lib/firebase';
 import { doc, getDoc } from 'firebase/firestore';
 import fetchWithAuth from '../../utils/fetchWithAuth';
+import { pubAcceptee } from '../../lib/consentement';
+import MentionRetractation from '../../components/pay/MentionRetractation';
 
 const roleToPaths = {
   student: { payments: '/student/payments' },
@@ -50,7 +52,7 @@ export default function PayCancel() {
 
       const data = await fetchWithAuth('/api/pay/create-checkout-session', {
         method: 'POST',
-        body: JSON.stringify({ lessonId, forStudent: forStudent || undefined }),
+        body: JSON.stringify({ lessonId, forStudent: forStudent || undefined, consentPub: pubAcceptee() }),
       });
 
       if (!data?.url) throw new Error('Lien de paiement introuvable.');
@@ -84,7 +86,8 @@ export default function PayCancel() {
 
         {err && <div className="mt-3 text-sm text-red-600">{err}</div>}
 
-        <div className="flex flex-wrap gap-2 mt-6">
+        <MentionRetractation className="mt-6" />
+        <div className="flex flex-wrap gap-2 mt-3">
           <button
             onClick={resumePayment}
             disabled={paying || !lessonId}

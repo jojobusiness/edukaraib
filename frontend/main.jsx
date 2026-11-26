@@ -6,7 +6,7 @@ import './styles/index.css';
 import { inject } from '@vercel/analytics';
 import { AuthProvider } from './contexts/AuthContext';
 import { AppGuards } from './setup/mobile-and-errors';
-import { initAmplitude } from './lib/amplitude';
+import { demarrerTraceurs } from './lib/traceurs';
 import { captureAcquisition } from './lib/acquisition';
 import { capterCodePartenaire } from './lib/bacCampaign';
 
@@ -16,9 +16,10 @@ captureAcquisition();
 capterCodePartenaire();
 
 if (import.meta.env.PROD) {
-  inject();
-  initAmplitude(); // funnels/rétention — PROD only pour ne pas polluer avec le dev local
+  inject(); // Vercel Web Analytics : sans cookie
 }
+// Google Analytics, Amplitude et pixel Meta : seulement après accord (bandeau cookies, 26/11/2026).
+demarrerTraceurs();
 
 // Apres un deploiement, les chunks de l'ancien build n'existent plus (404)
 // -> page blanche pour les onglets restes ouverts. On recharge une fois
@@ -37,13 +38,9 @@ Sentry.init({
   dsn: import.meta.env.VITE_SENTRY_DSN,
   environment: import.meta.env.MODE,
   enabled: !!import.meta.env.VITE_SENTRY_DSN,
-  integrations: [
-    Sentry.browserTracingIntegration(),
-    Sentry.replayIntegration({
-      maskAllText: false,
-      blockAllMedia: false,
-    }),
-  ],
+  // Pas d'enregistrement de session (Replay) depuis le 26/11/2026 : il filmait l'écran
+  // sans masquer le texte (messages, noms) et sans accord. Sentry ne garde que les erreurs.
+  integrations: [Sentry.browserTracingIntegration()],
   // Bruit tiers : erreurs injectées par les navigateurs in-app (Instagram, Facebook,
   // TikTok...). Ex : "Java object is gone" vient du logger de perf d'Instagram quand
   // l'utilisateur quitte la page — aucun rapport avec notre code, mais Sentry les capte
@@ -60,8 +57,6 @@ Sentry.init({
     /graph\.(instagram|facebook)\.com/i,
   ],
   tracesSampleRate: 0.2,       // 20% des transactions (performances)
-  replaysSessionSampleRate: 0.05,
-  replaysOnErrorSampleRate: 1.0, // 100% des sessions avec erreur
 });
 
 ReactDOM.createRoot(document.getElementById('root')).render(

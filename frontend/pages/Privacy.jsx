@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
+import { ouvrirGestionCookies } from '../lib/consentement';
 
 const SECTIONS = [
   {
@@ -14,7 +15,7 @@ const SECTIONS = [
           <li><strong>Données de profil</strong> : ville, numéro de téléphone (optionnel), photo de profil (optionnelle).</li>
           <li><strong>Données pédagogiques</strong> : matières, niveau, créneaux de disponibilité (pour les professeurs).</li>
           <li><strong>Données de paiement</strong> : traitées exclusivement par Stripe — EduKaraib ne stocke aucun numéro de carte bancaire.</li>
-          <li><strong>Données de navigation</strong> : logs techniques anonymisés (pages visitées, erreurs) à des fins de maintenance.</li>
+          <li><strong>Données de navigation</strong> : logs techniques anonymisés (pages visitées, erreurs) à des fins de maintenance. Avec votre accord seulement : mesure d'audience et de nos publicités (voir section 6).</li>
         </ul>
       </>
     ),
@@ -39,7 +40,15 @@ const SECTIONS = [
             exception.
           </li>
         </ul>
-        <p className="mt-3">Aucune donnée n'est utilisée à des fins publicitaires ou vendue à des tiers.</p>
+        <p className="mt-3">
+          Vos données ne sont jamais vendues. Elles ne servent à mesurer l'efficacité de nos publicités que si vous
+          l'acceptez dans le bandeau cookies (section 6).
+        </p>
+        <p className="mt-3">
+          <strong>Bases légales</strong> : l'exécution du contrat (compte, mise en relation, réservations,
+          paiements), nos obligations légales (comptabilité), notre intérêt légitime (sécurité du site, suivi des
+          demandes restées sans réponse) et votre consentement (cookies de mesure d'audience et de publicité).
+        </p>
       </>
     ),
   },
@@ -77,8 +86,16 @@ const SECTIONS = [
           <li><strong>Stripe</strong> — traitement des paiements (certifié PCI-DSS).</li>
           <li><strong>Firebase / Google</strong> — hébergement de la base de données et authentification.</li>
           <li><strong>Resend</strong> — envoi d'emails transactionnels.</li>
-          <li><strong>Vercel</strong> — hébergement de l'application.</li>
+          <li><strong>Vercel</strong> — hébergement de l'application et mesure de fréquentation sans cookie.</li>
+          <li><strong>Sentry</strong> — détection des erreurs techniques (sans enregistrement de votre écran).</li>
+          <li><strong>Google Analytics, Amplitude</strong> — mesure d'audience, <strong>seulement avec votre accord</strong>.</li>
+          <li><strong>Meta</strong> — mesure de nos publicités, <strong>seulement avec votre accord</strong>.</li>
         </ul>
+        <p className="mt-3">
+          Certains de ces prestataires sont américains. Les transferts hors de l'Union européenne reposent sur le
+          cadre de protection des données UE–États-Unis ou sur les clauses contractuelles types de la Commission
+          européenne.
+        </p>
         <p className="mt-3">
           Ces prestataires sont contractuellement tenus de respecter la confidentialité de vos données
           et ne peuvent les utiliser à d'autres fins.
@@ -122,34 +139,41 @@ const SECTIONS = [
     contenu: (
       <div className="space-y-3">
         <p>
-          <strong>Cookies strictement nécessaires</strong> : indispensables au fonctionnement de la
-          plateforme (session d'authentification Firebase).
-        </p>
-        <p>
-          <strong>Cookies de mesure d'audience et statistiques</strong> : pour comprendre
-          l'utilisation du site, l'améliorer et mesurer la performance de nos campagnes, nous
-          utilisons :
+          <strong>Aucun cookie de mesure ou de publicité n'est déposé sans votre accord.</strong> À votre première
+          visite, un bandeau vous propose de tout accepter, de tout refuser ou de choisir. Votre accord est gardé
+          13 mois au plus, un refus 6 mois.
         </p>
         <ul className="list-disc pl-5 space-y-1">
-          <li>
-            <strong>Google Analytics</strong> (Google Ireland Ltd) — mesure d'audience.
-          </li>
-          <li>
-            <strong>Meta Pixel</strong> (Meta Platforms Ireland Ltd) — statistiques de conversion
-            publicitaire.
-          </li>
+          <li><strong>Sans accord</strong> : connexion (Firebase), paiement (Stripe), détection des erreurs (Sentry), compteur de visites anonyme.</li>
+          <li><strong>Mesure d'audience, si vous l'acceptez</strong> : Google Analytics (Google Ireland Ltd), Amplitude.</li>
+          <li><strong>Publicité, si vous l'acceptez</strong> : pixel Meta (Meta Platforms Ireland Ltd).</li>
         </ul>
         <p>
-          Vous pouvez à tout moment désactiver ces traceurs via les paramètres de votre navigateur
-          (blocage des cookies tiers) ou des modules complémentaires dédiés
-          (ex. <em>Google Analytics Opt-out</em>).
+          Le détail (durées, transferts) est dans notre{' '}
+          <Link to="/cookies" className="text-sky-600 underline">politique cookies</Link>. Vous pouvez changer
+          d'avis à tout moment :{' '}
+          <button type="button" onClick={ouvrirGestionCookies} className="text-sky-600 underline">
+            Gérer mes cookies
+          </button>.
         </p>
       </div>
     ),
   },
   {
+    id: 'mineurs',
+    titre: '7. Élèves mineurs',
+    contenu: (
+      <p>
+        Beaucoup d'élèves sont mineurs. Un élève de moins de 15 ans ne crée son compte qu'avec l'accord d'un de
+        ses parents, et c'est en général le parent qui réserve et qui paie. Nous ne collectons sur un élève que
+        ce qui sert à ses cours (nom, niveau, matières). Un parent peut demander l'accès à ces données ou leur suppression à{' '}
+        <a href="mailto:contact@edukaraib.com" className="text-sky-600 underline">contact@edukaraib.com</a>.
+      </p>
+    ),
+  },
+  {
     id: 'securite',
-    titre: '7. Sécurité',
+    titre: '8. Sécurité',
     contenu: (
       <p>
         Nous mettons en œuvre des mesures techniques adaptées : communications chiffrées (HTTPS/TLS),
@@ -161,7 +185,7 @@ const SECTIONS = [
   },
   {
     id: 'contact',
-    titre: '8. Contact & responsable du traitement',
+    titre: '9. Contact & responsable du traitement',
     contenu: (
       <>
         <p>
@@ -197,7 +221,7 @@ export default function Privacy() {
             Politique de Confidentialité
           </h1>
           <p className="text-gray-500">
-            Dernière mise à jour : {new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+            Dernière mise à jour : 26 novembre 2026
           </p>
           <div className="mt-4 inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium px-4 py-2 rounded-full">
             <span>🛡️</span>

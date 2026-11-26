@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
+import { MEDIATEUR } from '../lib/legal';
 
 const SECTIONS = [
   {
@@ -65,7 +66,8 @@ const SECTIONS = [
     contenu: (
       <p>
         Le traitement de vos données est décrit dans notre{' '}
-        <Link to="/privacy" className="text-sky-600 underline">politique de confidentialité</Link>.
+        <Link to="/privacy" className="text-sky-600 underline">politique de confidentialité</Link>, les cookies
+        dans notre <Link to="/cookies" className="text-sky-600 underline">politique cookies</Link>.
         Vous pouvez exercer vos droits à{' '}
         <a href="mailto:contact@edukaraib.com" className="text-sky-600 underline">contact@edukaraib.com</a>.
       </p>
@@ -78,7 +80,14 @@ const SECTIONS = [
       <p>
         L'utilisation du site est régie par nos{' '}
         <Link to="/cgu" className="text-sky-600 underline">conditions générales d'utilisation</Link>,
-        qui précisent le droit applicable et les voies de recours.
+        qui précisent le droit applicable, le droit de rétractation et les voies de recours.
+        {MEDIATEUR ? (
+          <>
+            {' '}Médiateur de la consommation : <strong>{MEDIATEUR.nom}</strong>,{' '}
+            <a href={MEDIATEUR.site} target="_blank" rel="noopener noreferrer" className="text-sky-600 underline">{MEDIATEUR.site}</a>
+            {MEDIATEUR.adresse ? <>, {MEDIATEUR.adresse}</> : null}.
+          </>
+        ) : null}
       </p>
     ),
   },

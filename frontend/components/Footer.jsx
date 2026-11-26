@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ouvrirGestionCookies } from '../lib/consentement';
 
 export default function Footer() {
   return (
@@ -31,7 +32,7 @@ export default function Footer() {
 
         <div className="border-t pt-4 text-center">
           <p>© {new Date().getFullYear()} EduKaraib — Tous droits réservés</p>
-          <div className="mt-2 flex justify-center gap-4">
+          <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2">
             <Link to="/blog" className="hover:underline">Blog</Link>
             <Link to="/guides" className="hover:underline">Guides</Link>
             <Link to="/about" className="hover:underline">À propos</Link>
@@ -41,6 +42,8 @@ export default function Footer() {
             <Link to="/cgu" className="hover:underline">Conditions</Link>
             <Link to="/privacy" className="hover:underline">Confidentialité</Link>
             <Link to="/mentions-legales" className="hover:underline">Mentions légales</Link>
+            <Link to="/cookies" className="hover:underline">Cookies</Link>
+            <button type="button" onClick={ouvrirGestionCookies} className="hover:underline">Gérer mes cookies</button>
           </div>
         </div>
       </div>

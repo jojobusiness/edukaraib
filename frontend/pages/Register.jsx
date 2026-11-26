@@ -21,6 +21,7 @@ import { getAcquisitionRecord } from '../lib/acquisition';
 import { HEARD_FROM_OPTIONS } from '../../api/_acquisition.mjs';
 import { pixelTrack } from '../lib/metaPixel';
 import { toast } from 'sonner';
+import { ageEnAnnees } from '../lib/legal';
 import { corrigerIndicatif, paysDepuisTelephone, PAYS_TELEPHONE, PAYS_PAR_DEFAUT } from '../../api/_telephone.mjs';
 import { detecterPays } from '../lib/pays';
 import { fuseauProbable, fuseauNavigateur } from '../../api/_fuseaux.mjs';
@@ -170,6 +171,9 @@ export default function Register() {
 
   // CGU obligatoires
   const [acceptTerms, setAcceptTerms] = useState(false);
+  // Élève de moins de 15 ans : accord d'un parent (RGPD / loi Informatique et Libertés, 26/11/2026)
+  const [accordParent, setAccordParent] = useState(false);
+  const moinsDe15 = form.role === 'student' && ageEnAnnees(form.birth) !== null && ageEnAnnees(form.birth) < 15;
 
   // — Étape 2 : attente vérif email
   const [pendingUser, setPendingUser] = useState(null);
@@ -260,6 +264,9 @@ export default function Register() {
 
     if (!acceptTerms) {
       return toast.error("Tu dois accepter les Conditions Générales d'Utilisation pour créer un compte.");
+    }
+    if (moinsDe15 && !accordParent) {
+      return toast.error("Avant 15 ans, il faut l'accord d'un de tes parents pour créer un compte.");
     }
 
     if (!NAME_MIN2_REGEX.test(form.firstName)) return toast.error("Prénom invalide.");
@@ -1096,9 +1103,28 @@ export default function Register() {
                 J'ai lu et j'accepte les{' '}
                 <Link to="/cgu" className="text-primary font-semibold hover:underline">
                   Conditions Générales d'Utilisation
+                </Link>{' '}et la{' '}
+                <Link to="/privacy" className="text-primary font-semibold hover:underline">
+                  politique de confidentialité
                 </Link>.
               </label>
             </div>
+
+            {moinsDe15 && (
+              <div className="flex items-start gap-2">
+                <input
+                  id="accordParent"
+                  type="checkbox"
+                  className="mt-1 h-4 w-4"
+                  checked={accordParent}
+                  onChange={(e) => setAccordParent(e.target.checked)}
+                  required
+                />
+                <label htmlFor="accordParent" className="text-sm text-gray-700">
+                  J'ai moins de 15 ans : un de mes parents est d'accord pour que je crée ce compte.
+                </label>
+              </div>
+            )}
 
             <button
               type="submit"

@@ -432,6 +432,8 @@ export default async function handler(req, res) {
     partner_commission_cents: String(partnerCommissionCents),
     partner_link: partnerLink ? '1' : '', // le webhook rattache la famille au partenaire
     client_ip: clientIp,
+    // Accord « publicité » du bandeau cookies : sans lui, l'achat n'est PAS signalé à Meta (26/11/2026)
+    consent_pub: body.consentPub === true ? '1' : '0',
   };
 
   let session;

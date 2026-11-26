@@ -9,6 +9,7 @@ import Bac from './pages/Bac';
 import Rentree from './pages/Rentree';
 import NotFound from './pages/NotFound';
 import MiseAJourAuto from './components/MiseAJourAuto';
+import BandeauCookies from './components/BandeauCookies';
 
 // Gardes de routes : legers, restent statiques
 import TeacherRoute from './components/TeacherRoute';
@@ -50,6 +51,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const CGU = lazy(() => import('./pages/CGU'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const MentionsLegales = lazy(() => import('./pages/MentionsLegales'));
+const Cookies = lazy(() => import('./pages/Cookies'));
 const ChildDetails = lazy(() => import('./pages/ChildDetails'));
 const TeacherProfile = lazy(() => import('./pages/TeacherProfile'));
 const PaySuccess = lazy(() => import('./pages/pay/Success.jsx'));
@@ -94,7 +96,8 @@ function PageViewTracker() {
         page_path: location.pathname + location.search,
       });
     }
-    // Meta Pixel : PageView à chaque navigation SPA (le 1er part depuis index.html)
+    // gtag et fbq n'existent qu'après accord (lib/traceurs.js) : sans accord, rien ne part.
+    // Meta Pixel : PageView à chaque navigation SPA (le 1er part au chargement du pixel)
     if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
       window.fbq('track', 'PageView');
     }
@@ -169,6 +172,7 @@ function App() {
       <RemonteEnHaut />
       {/* Récupère la nouvelle version sans que personne ait à faire Ctrl+F5 */}
       <MiseAJourAuto />
+      <BandeauCookies />
       {!authReady ? (
         <div className="min-h-screen grid place-items-center text-gray-500">Chargement…</div>
       ) : (
@@ -195,6 +199,7 @@ function App() {
             <Route path="/cgu" element={<CGU />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/mentions-legales" element={<MentionsLegales />} />
+            <Route path="/cookies" element={<Cookies />} />
             <Route path="/pay/success" element={<PaySuccess />} />
             <Route path="/pay/cancel" element={<PayCancel />} />
             <Route path="/facture/:paymentId" element={<PrivateRoute><Invoice /></PrivateRoute>} />

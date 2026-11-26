@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import fetchWithAuth from '../../utils/fetchWithAuth';
 import { pixelTrack } from '../../lib/metaPixel';
 import { toast } from 'sonner';
+import { pubAcceptee } from '../../lib/consentement';
 
 /**
  * Props
@@ -18,7 +19,7 @@ export default function PayButton({ lessonId, forStudent, couponCode, packKey })
       setLoading(true);
       const url = '/api/pay/create-checkout-session';
 
-      const body = { lessonId };
+      const body = { lessonId, consentPub: pubAcceptee() };
       if (forStudent) body.forStudent = forStudent;
       if (couponCode) body.couponCode = couponCode;
       if (packKey)    body.packKey    = packKey;

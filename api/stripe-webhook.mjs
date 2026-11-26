@@ -2,7 +2,7 @@ import { stripe } from './_stripe.mjs';
 import { adminDb, rawBody } from './_firebaseAdmin.mjs';
 import { Resend } from 'resend';
 import { captureError } from './_sentry.mjs';
-import { sendCapiEvent } from './_metaCapi.mjs';
+import { sendCapiEvent, capiAutorise } from './_metaCapi.mjs';
 import { PARTNERS_COLLECTION, PARTNER_USAGES_COLLECTION, linkFamilyToPartner } from './_partners.mjs';
 import { tagType } from './_suiviEmails.mjs';
 import { dateHeureLongue } from './_fuseaux.mjs';
@@ -38,9 +38,10 @@ export default async function handler(req, res) {
           await sendPaymentConfirmationEmail(session.metadata, session.amount_total || 0, session.id).catch(e =>
             console.warn('[webhook] confirmation email error:', e?.message)
           );
-          // Meta CAPI — Achat côté serveur (no-op tant que META_CAPI_TOKEN n'est pas défini).
+          // Meta CAPI — Achat côté serveur, SEULEMENT si le payeur a accepté la publicité
+          // dans le bandeau cookies (26/11/2026 ; avant, il partait sans accord).
           // eventId identique au pixel navigateur (Success.jsx) → déduplication automatique.
-          await sendCapiEvent({
+          if (capiAutorise(session.metadata)) await sendCapiEvent({
             eventName: 'Purchase',
             eventId: 'purchase_' + session.id,
             value: (session.amount_total || 0) / 100,
