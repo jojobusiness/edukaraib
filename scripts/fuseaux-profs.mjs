@@ -44,7 +44,10 @@ function proposer(u) {
     fuseauDuPays(paysTel) && { tz: fuseauDuPays(paysTel), src: `tél. ${String(u.phone).slice(0, 4)}…` },
   ].filter(Boolean);
   const distincts = [...new Set(indices.map((i) => i.tz))];
-  if (distincts.length === 1) return { tz: distincts[0], pourquoi: indices.map((i) => i.src).join(' + ') };
+  // 30/11/2026 (D2 validé par Joseph) : il faut DEUX indices concordants. « Cayenne »
+  // seul ne suffit pas : c'est la valeur par défaut de la liste à l'inscription.
+  if (distincts.length === 1 && indices.length >= 2) return { tz: distincts[0], pourquoi: indices.map((i) => i.src).join(' + ') };
+  if (distincts.length === 1) return { tz: null, pourquoi: `À CONFIRMER : un seul indice (${indices[0].src})` };
   if (!distincts.length) return { tz: null, pourquoi: `aucun indice (ville « ${ville || '—'} »)` };
   return { tz: null, pourquoi: `À CONFIRMER : ${indices.map((i) => `${i.src} → ${nomFuseau(i.tz)}`).join(' · ')}` };
 }

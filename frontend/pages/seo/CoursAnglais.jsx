@@ -7,7 +7,7 @@ export default function CoursAnglais() {
       description="Trouvez un professeur d'anglais en Martinique, Guadeloupe, Guyane et DOM-TOM. Cours en visio ou a domicile, paiement securise. Preparation BAC, TOEFL, IELTS."
       urlPath="/cours-anglais"
       heading="Cours d'Anglais particuliers"
-      subheading="Des professeurs d'anglais certifies dans toute la Caraibe et les DOM-TOM."
+      subheading="Des professeurs d'anglais pour les familles de la Caraïbe et des DOM, en visio ou à domicile."
       island="Caraibe"
       subject="Anglais"
       islandDescription="L'anglais est une matiere strategique pour les etudes et la carriere. Aux Caraïbes, la maitrise de l'anglais ouvre des portes vers les universites americaines, canadiennes et britanniques. EduKaraib vous connecte avec des professeurs d'anglais diplomes, dont certains natifs ou bilingues, disponibles en visio depuis n'importe quelle ile de la Caraibe."
@@ -18,7 +18,7 @@ export default function CoursAnglais() {
         },
         {
           q: 'Puis-je me preparer au TOEFL ou IELTS avec EduKaraib ?',
-          a: "Oui. Mentionnez votre objectif lors de la reservation. Certains professeurs sont specialises en preparation aux certifications anglophones (TOEFL, IELTS, Cambridge).",
+          a: "Oui. Mentionnez votre objectif lors de la reservation. Demandez au professeur s'il prépare à la certification visée (TOEFL, IELTS, Cambridge) avant de réserver.",
         },
         {
           q: 'Y a-t-il des professeurs d\'anglais natifs sur EduKaraib ?',

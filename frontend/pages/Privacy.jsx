@@ -14,6 +14,13 @@ const SECTIONS = [
           <li><strong>Données d'identité</strong> : nom, prénom, adresse email.</li>
           <li><strong>Données de profil</strong> : ville, numéro de téléphone (optionnel), photo de profil (optionnelle).</li>
           <li><strong>Données pédagogiques</strong> : matières, niveau, créneaux de disponibilité (pour les professeurs).</li>
+          <li>
+            <strong>Questionnaire « Trouver le bon prof »</strong> (sans compte) : classe, matière, visio ou domicile,
+            lieu, échéance, et le contact que vous choisissez de laisser (prénom, e-mail ou WhatsApp). Aucun nom ni
+            établissement de l'enfant n'est demandé. Ces données servent à vous proposer un professeur et à vous
+            recontacter pour cette demande ; elles sont <strong>conservées 12 mois</strong>, puis supprimées. Les
+            offres d'EduKaraib ne vous sont envoyées que si vous avez coché la case prévue.
+          </li>
           <li><strong>Données de paiement</strong> : traitées exclusivement par Stripe — EduKaraib ne stocke aucun numéro de carte bancaire.</li>
           <li><strong>Données de navigation</strong> : logs techniques anonymisés (pages visitées, erreurs) à des fins de maintenance. Avec votre accord seulement : mesure d'audience et de nos publicités (voir section 6).</li>
         </ul>
@@ -221,7 +228,7 @@ export default function Privacy() {
             Politique de Confidentialité
           </h1>
           <p className="text-gray-500">
-            Dernière mise à jour : 26 novembre 2026
+            Dernière mise à jour : 30 novembre 2026
           </p>
           <div className="mt-4 inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium px-4 py-2 rounded-full">
             <span>🛡️</span>

@@ -5,13 +5,13 @@ export default function CoursAnglaisGuadeloupe() {
   return (
     <SEOLocalPage
       title="Cours d'Anglais en Guadeloupe en ligne"
-      description="Trouvez un professeur d'anglais en Guadeloupe. Cours particuliers en visio, paiement sécurisé, profs certifiés. Pack 5h et 10h disponibles."
+      description="Trouvez un professeur d'anglais en Guadeloupe. Cours particuliers en visio, paiement sécurisé, tarif affiché avant de réserver. Pack 5h et 10h disponibles."
       urlPath="/cours-anglais-guadeloupe"
       heading="Cours d'Anglais en Guadeloupe"
-      subheading="Des professeurs d'anglais certifiés, disponibles en visio depuis chez vous en Guadeloupe."
+      subheading="Des professeurs d'anglais disponibles en visio depuis chez vous en Guadeloupe."
       island="Guadeloupe"
       subject="Anglais"
-      islandDescription="L'anglais est une compétence essentielle pour les élèves guadeloupéens, que ce soit pour réussir aux examens ou pour s'ouvrir aux marchés caribéens anglophones voisins. Avec EduKaraib, les familles de Pointe-à-Pitre, Basse-Terre, Baie-Mahault, Sainte-Anne ou du Gosier peuvent trouver un professeur d'anglais qualifié disponible en visioconférence, sans sortir de chez elles. Nos profs d'anglais en Guadeloupe préparent vos enfants au DNB, au Baccalauréat et aux certifications comme le TOEIC ou le Cambridge."
+      islandDescription="L'anglais est une compétence essentielle pour les élèves guadeloupéens, que ce soit pour réussir aux examens ou pour s'ouvrir aux marchés caribéens anglophones voisins. Avec EduKaraib, les familles de Pointe-à-Pitre, Basse-Terre, Baie-Mahault, Sainte-Anne ou du Gosier peuvent trouver un professeur d'anglais qualifié disponible en visioconférence, sans sortir de chez elles. Les cours préparent au brevet et au baccalauréat ; pour une certification (TOEIC, Cambridge), demandez au professeur s'il la prépare."
       faq={[
         {
           q: "Combien coûte un cours d'anglais particulier en Guadeloupe ?",
@@ -19,7 +19,7 @@ export default function CoursAnglaisGuadeloupe() {
         },
         {
           q: "Les cours d'anglais sont-ils adaptés au programme de Guadeloupe ?",
-          a: "Oui. Nos professeurs connaissent le programme de l'Académie de Guadeloupe, de la 6ème au Baccalauréat. Ils préparent aussi aux épreuves orales du Bac et aux certifications linguistiques.",
+          a: "Le programme est national : il est le même dans les DOM et dans l'Hexagone. Indiquez la classe et l'échéance (contrôle, brevet, bac) dans le questionnaire : on vous propose un professeur qui enseigne à ce niveau.",
         },
         {
           q: "Est-ce utile de prendre des cours d'anglais particuliers en Guadeloupe ?",

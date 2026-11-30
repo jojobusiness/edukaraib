@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { PARTNER_KINDS } from '../lib/partner';
 import LeadsSection from '../components/admin/LeadsSection';
+import DemandesParents from '../components/admin/DemandesParents';
 import DiagnosticsSection from '../components/admin/DiagnosticsSection';
 import PaiementsSection from '../components/admin/PaiementsSection';
 import { auth, db } from '../lib/firebase';
@@ -393,7 +394,10 @@ function bilanMails(users, maintenant = Date.now()) {
 }
 
 export default function AdminDashboard() {
-  const [tab, setTab] = useState('stats'); // stats | accounts | payments | messages | discussions | influencers | analytics
+  // ?tab=demandes : lien de l'alerte « demande d'un parent » (30/11/2026)
+  const [tab, setTab] = useState(() => {
+    try { return new URLSearchParams(window.location.search).get('tab') || 'stats'; } catch { return 'stats'; }
+  }); // stats | accounts | payments | messages | discussions | influencers | analytics
   const [meRole, setMeRole] = useState(null);
   const [meId, setMeId] = useState(null);
 
@@ -789,6 +793,12 @@ export default function AdminDashboard() {
             onClick={() => setTab('messages')}
           >
             Messages
+          </button>
+          <button
+            className={`px-4 py-2 rounded-lg border ${tab === 'demandes' ? 'bg-primary text-white border-primary' : 'bg-white'}`}
+            onClick={() => setTab('demandes')}
+          >
+            🧭 Demandes à placer
           </button>
           <button
             className={`px-4 py-2 rounded-lg border ${tab === 'leads' ? 'bg-primary text-white border-primary' : 'bg-white'}`}
@@ -1522,6 +1532,8 @@ export default function AdminDashboard() {
         {/* Bug connu n°9 : `tab` est un état local d'AdminDashboard, la
             condition reste donc ICI et le sous-composant ne la connaît pas. */}
         {tab === 'leads' && <LeadsSection />}
+
+        {tab === 'demandes' && <DemandesParents />}
 
         {tab === 'diagnostics' && <DiagnosticsSection />}
 

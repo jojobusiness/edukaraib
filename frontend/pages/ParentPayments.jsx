@@ -17,6 +17,7 @@ import { instantaneEleve } from '../lib/profils';
 import { toast } from 'sonner';
 import { requeteMesCours, concerneUnDe } from '../lib/mesCours';
 import { pubAcceptee } from '../lib/consentement';
+import { promoMemorisee, messagePromo } from '../lib/promo';
 import MentionRetractation from '../components/pay/MentionRetractation';
 
 // Codes à remise fixe -5€ (front) — les autres (codes partenaires) sont validés côté serveur
@@ -230,7 +231,7 @@ export default function ParentPayments() {
 
   // Pré-remplit le code campagne (/bac?code=XXX) sur les lignes sans code — le parent ne tape rien
   useEffect(() => {
-    const campaignCode = getCampaignCode();
+    const campaignCode = getCampaignCode() || promoMemorisee();
     if (!campaignCode || !toPay.length) return;
     setCouponCodes(prev => {
       const next = { ...prev };
@@ -463,6 +464,9 @@ export default function ParentPayments() {
         setCouponValid(prev => ({ ...prev, [key]: false }));
       } else if (e.message?.includes('COUPON_EXPIRED')) {
         setCouponErrors(prev => ({ ...prev, [key]: 'Code expiré' }));
+        setCouponValid(prev => ({ ...prev, [key]: false }));
+      } else if (messagePromo(e.message)) {
+        setCouponErrors(prev => ({ ...prev, [key]: messagePromo(e.message) }));
         setCouponValid(prev => ({ ...prev, [key]: false }));
       } else {
         toast.error(e.message || 'Impossible de démarrer le paiement.');

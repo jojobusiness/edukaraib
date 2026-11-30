@@ -456,6 +456,18 @@ service cloud.firestore {
     match /emailsBloques/{id}  { allow read: if isAdmin(); allow write: if false; }
     match /analytics_daily/{id} { allow read: if isAdmin(); allow write: if false; }
 
+    // Questionnaire du parent (30/11/2026) : écrit par /api/questionnaire-parent (Admin SDK).
+    // L'admin lit et ne change que le suivi (statut, note) ; personne d'autre ne voit un contact.
+    match /demandes_parents/{id} {
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'note_admin', 'statut_at']);
+      allow create, delete: if false;
+    }
+    // NOEL26 et limites anti-abus : serveur seulement
+    match /promo_usages/{id} { allow read, write: if false; }
+    match /limites/{id}      { allow read, write: if false; }
+
     // ── Tout le reste : interdit ───────────────────────────────────────────
     match /{document=**} { allow read, write: if false; }
   }

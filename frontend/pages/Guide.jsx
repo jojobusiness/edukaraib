@@ -72,10 +72,10 @@ export default function Guide() {
         )}
 
         <div className="mt-10 p-6 rounded-2xl bg-primary text-white text-center">
-          <p className="font-bold text-lg text-white">{g.cta === 'methode' ? 'La méthode complète, gratuite' : 'Trouver un professeur particulier'}</p>
-          <p className="text-white/80 text-sm mt-1">{g.cta === 'methode' ? 'Les techniques et un guide PDF à télécharger.' : 'Tarif affiché avant de réserver, paiement en ligne, visio intégrée.'}</p>
+          <p className="font-bold text-lg text-white">{g.cta === 'methode' ? 'La méthode complète, gratuite' : 'Trouver le bon prof en 2 minutes'}</p>
+          <p className="text-white/80 text-sm mt-1">{g.cta === 'methode' ? 'Les techniques et un guide PDF à télécharger.' : '5 questions : le professeur qui correspond à votre enfant, son tarif et ses prochains créneaux.'}</p>
           <Link to={lienGuide(g)} className="inline-flex items-center gap-2 mt-4 bg-white text-primary font-bold px-6 py-3 rounded-xl hover:bg-sky-50">
-            {g.cta === 'methode' ? 'Voir la méthode' : 'Voir les professeurs'} <ArrowRight className="w-4 h-4" />
+            {g.cta === 'methode' ? 'Voir la méthode' : 'Répondre aux 5 questions'} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 

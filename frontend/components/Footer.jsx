@@ -12,6 +12,7 @@ export default function Footer() {
             <Link to="/cours-particuliers-martinique" className="hover:text-primary hover:underline">Cours particuliers Martinique</Link>
             <Link to="/cours-particuliers-guadeloupe" className="hover:text-primary hover:underline">Cours particuliers Guadeloupe</Link>
             <Link to="/cours-particuliers-guyane" className="hover:text-primary hover:underline">Cours particuliers Guyane</Link>
+            <Link to="/cours-maths-guyane" className="hover:text-primary hover:underline">Cours de Maths Guyane</Link>
             <Link to="/cours-maths-martinique" className="hover:text-primary hover:underline">Cours de Maths Martinique</Link>
             <Link to="/cours-maths-guadeloupe" className="hover:text-primary hover:underline">Cours de Maths Guadeloupe</Link>
             <Link to="/cours-anglais-martinique" className="hover:text-primary hover:underline">Cours d'Anglais Martinique</Link>
@@ -22,6 +23,7 @@ export default function Footer() {
         <div className="mb-6">
           <p className="font-semibold text-gray-700 mb-3 text-center">Cours par matière</p>
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+            <Link to="/trouver-un-prof" className="hover:text-primary hover:underline font-semibold">Trouver le bon prof en 2 minutes</Link>
             <Link to="/cours-maths" className="hover:text-primary hover:underline">Cours de Maths</Link>
             <Link to="/cours-anglais" className="hover:text-primary hover:underline">Cours d'Anglais</Link>
             <Link to="/cours-francais" className="hover:text-primary hover:underline">Cours de Français</Link>

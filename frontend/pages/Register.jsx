@@ -131,11 +131,22 @@ const existsCity = (city) => {
 
 const TODAY = new Date().toISOString().split('T')[0];
 
+// ?role=parent (questionnaire du parent, 30/11/2026) : le parent n'a pas à changer « Élève ».
+const ROLE_DEPUIS_URL = () => {
+  try {
+    const r = new URLSearchParams(window.location.search).get('role');
+    return r === 'parent' || r === 'student' ? r : 'student';
+  } catch { return 'student'; }
+};
+
+/** Retour après inscription : seulement un chemin interne (jamais //site-externe). */
+const cheminInterne = (p) => (typeof p === 'string' && /^\/(?!\/)/.test(p) ? p : '');
+
 export default function Register() {
   const [form, setForm] = useState({
     email: '', password: '',
     firstName: '', lastName: '',
-    role: 'student',
+    role: ROLE_DEPUIS_URL(),
     phone: '', city: '',
     level: '', birth: '',
     subjects: '', diploma: '', bio: '',
@@ -189,7 +200,7 @@ export default function Register() {
   // Mode express (landing /bac) : email + mdp + prénom/nom + rôle, c'est tout
   const isExpress = searchParams.get('express') === '1';
   // Destination après inscription (ex : /chat/{uid} depuis la modal de Search)
-  const nextParam = searchParams.get('next') || '';
+  const nextParam = cheminInterne(searchParams.get('next') || '');
 
   const [googleLoading, setGoogleLoading] = useState(false);
 
@@ -526,7 +537,11 @@ export default function Register() {
           }).catch(e => console.warn('[apply-student-referral] échec:', e?.message));
         }
 
-        if (isExpress) {
+        if (nextParam) {
+          // 30/11/2026 : le retour était ignoré pour l'inscription par e-mail (seul
+          // Google le respectait) : « Réserver » chez un prof ramenait sur /search.
+          navigate(nextParam);
+        } else if (isExpress) {
           // Tunnel /bac : direct vers les profs de la matière choisie
           const subj = getCampaignSubject();
           navigate(subj ? `/search?subject=${encodeURIComponent(subj)}` : '/search');

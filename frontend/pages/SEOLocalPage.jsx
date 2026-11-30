@@ -4,7 +4,12 @@ import { useSEO } from '../hooks/useSEO';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { GUIDES, guidesDuTerritoire } from '../lib/guides';
+import QuestionnaireParent from '../components/QuestionnaireParent';
 
+// 30/11/2026 (PLAN_QUESTIONNAIRE_PARENT, D9) : le questionnaire est intégré en tête,
+// et les affirmations non prouvées ont été retirées (« première plateforme »,
+// « certifiés, Bac+3 minimum », « connaissent le programme de l'Académie »,
+// « toutes les matières », liste de matières sans prof réservable).
 // Maillage vers les guides du territoire (11/11/2026, PLAN_PAGES_CHATGPT)
 const CLE_ILE = { Guadeloupe: 'guadeloupe', Martinique: 'martinique', Guyane: 'guyane', 'La Réunion': 'reunion' };
 
@@ -42,7 +47,7 @@ export default function SEOLocalPage({
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: subject ? `Cours de ${subject} en ${island}` : `Cours particuliers en ${island}`,
-        itemListElement: SUBJECTS.map((s) => ({
+        itemListElement: (subject ? [subject] : SUBJECTS).map((s) => ({
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
@@ -64,13 +69,18 @@ export default function SEOLocalPage({
               {heading}
             </h1>
             <p className="text-lg md:text-xl opacity-90 mb-8">{subheading}</p>
-            <Link
-              to="/search"
+            <a
+              href="#questionnaire"
               className="inline-block bg-white text-primary font-bold px-8 py-3 rounded-full shadow hover:bg-gray-100 transition text-lg"
             >
-              Trouver un professeur
-            </Link>
+              Trouver le bon prof en 2 minutes
+            </a>
           </div>
+        </section>
+
+        {/* Questionnaire du parent (30/11/2026) */}
+        <section className="px-4 py-10 bg-white border-b">
+          <QuestionnaireParent ile={island} matiere={subject} />
         </section>
 
         <div className="max-w-4xl mx-auto px-4 py-12 space-y-12">
@@ -84,33 +94,20 @@ export default function SEOLocalPage({
             <div className="prose prose-gray max-w-none text-gray-700 leading-relaxed space-y-4">
               <p>{islandDescription}</p>
               <p>
-                EduKaraib est la première plateforme de soutien scolaire des Antilles avec
-                paiement sécurisé en ligne et cours en visioconférence. Que vous soyez en{' '}
-                {island}, vos enfants peuvent accéder aux meilleurs professeurs depuis chez vous,
-                sans déplacement, à des tarifs clairs et transparents.
+                EduKaraib met en relation les familles des Antilles, de Guyane et de l&apos;océan
+                Indien avec des professeurs particuliers, à domicile ou en visio. Le tarif est fixé
+                par le professeur et affiché avant de réserver ; le paiement se fait en ligne, et
+                une facture est disponible après chaque paiement.
               </p>
               <p>
-                Contrairement aux plateformes européennes généralistes, EduKaraib est
-                spécialement conçu pour les familles caribéennes. Nos professeurs connaissent
-                les programmes académiques de l&apos;Académie de Martinique, de Guadeloupe et de
-                Guyane, et comprennent les spécificités culturelles locales qui facilitent
-                l&apos;apprentissage.
+                Le programme scolaire est national : il est le même dans les DOM et dans
+                l&apos;Hexagone. Précisez la classe et l&apos;échéance (contrôle, brevet blanc, bac blanc)
+                dans le questionnaire : on vous propose le professeur qui couvre ce niveau.
               </p>
-              {subject ? (
-                <p>
-                  Les cours de <strong>{subject}</strong> en {island} sont dispensés par des
-                  professeurs certifiés, diplômés Bac+3 minimum, avec avis vérifiés. Chaque
-                  professeur est évalué par les familles après chaque cours, garantissant un
-                  haut niveau de qualité.
-                </p>
-              ) : (
-                <p>
-                  Nos cours particuliers en {island} couvrent toutes les matières du primaire
-                  au lycée : Maths, Français, Anglais, Physique-Chimie, SVT,
-                  Histoire-Géographie et plus encore. Chaque professeur est évalué par les
-                  familles après chaque cours.
-                </p>
-              )}
+              <p>
+                {subject ? <>Chaque profil indique les matières et les niveaux enseignés en <strong>{subject}</strong>, </> : <>Chaque profil indique les matières et les niveaux enseignés, </>}
+                le diplôme déclaré, le tarif et les avis laissés par les familles après un cours.
+              </p>
             </div>
           </section>
 
@@ -121,8 +118,8 @@ export default function SEOLocalPage({
               {[
                 {
                   step: '1',
-                  title: 'Cherchez un prof',
-                  desc: `Filtrez par matière, niveau et disponibilité. Consultez les avis des familles en ${island}.`,
+                  title: 'Répondez à 5 questions',
+                  desc: 'Classe, matière, visio ou domicile, lieu, échéance : on vous propose le prof qui correspond.',
                 },
                 {
                   step: '2',
@@ -149,26 +146,6 @@ export default function SEOLocalPage({
             </div>
           </section>
 
-          {/* Matières disponibles */}
-          <section>
-            <h2 className="text-2xl font-bold text-primary mb-4">
-              Matières disponibles en {island}
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {SUBJECTS.map((s) => (
-                <span
-                  key={s}
-                  className="px-4 py-2 bg-white border rounded-full text-sm font-medium text-gray-700 shadow-sm"
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-            <p className="text-sm text-gray-500 mt-3">
-              Et bien d&apos;autres matières selon la disponibilité des professeurs inscrits.
-            </p>
-          </section>
-
           {/* Avantages */}
           <section className="bg-white rounded-xl p-8 shadow border">
             <h2 className="text-2xl font-bold text-primary mb-6">
@@ -178,11 +155,11 @@ export default function SEOLocalPage({
               {[
                 'Paiement 100% sécurisé par carte bancaire — paiement en 3 fois disponible',
                 'Cours en visioconférence depuis chez vous, zéro déplacement',
-                'Professeurs diplômés avec avis vérifiés par de vraies familles',
-                "Programmes adaptés à l'Académie de Martinique / Guadeloupe / Guyane",
+                'Profils avec diplôme déclaré, niveaux enseignés et avis laissés après un cours',
+                'Horaires affichés à votre heure, où que soit le professeur',
                 'Facture téléchargeable après chaque paiement',
                 'Packs 5h et 10h pour économiser sur les cours réguliers',
-                'Support disponible 7j/7 par email',
+                'Une question ? Réponse par WhatsApp ou par e-mail',
               ].map((benefit) => (
                 <li key={benefit} className="flex items-start gap-3">
                   <span className="text-green-500 mt-0.5 shrink-0">✓</span>
@@ -228,12 +205,12 @@ export default function SEOLocalPage({
               Tarif affiché avant de réserver, paiement en ligne, cours à domicile ou en visio.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                to="/search"
+              <a
+                href="#questionnaire"
                 className="bg-white text-primary font-bold px-8 py-3 rounded-full hover:bg-gray-100 transition"
               >
-                Trouver un professeur
-              </Link>
+                Trouver le bon prof
+              </a>
               <Link
                 to="/register"
                 className="border-2 border-white text-white font-bold px-8 py-3 rounded-full hover:bg-white hover:text-primary transition"

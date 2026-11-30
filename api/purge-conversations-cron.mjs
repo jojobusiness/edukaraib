@@ -72,5 +72,17 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'CRON_FAILED', message: e?.message });
   }
 
+  // Questionnaire du parent (30/11/2026) : demandes gardées 12 mois (expire_at), puis
+  // supprimées. Les compteurs anti-abus (limites) ne vivent que 2 jours.
+  for (const [col, cle] of [['demandes_parents', 'demandes_parents_supprimees'], ['limites', 'limites_supprimees']]) {
+    try {
+      const vieux = await adminDb.collection(col).where('expire_at', '<', new Date()).limit(300).get();
+      await Promise.all(vieux.docs.map((d) => d.ref.delete()));
+      rapport[cle] = vieux.size;
+    } catch (e) {
+      captureError(e, { where: 'purge-conversations-cron', collection: col });
+    }
+  }
+
   return res.status(200).json(rapport);
 }

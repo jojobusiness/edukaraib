@@ -97,3 +97,5 @@ GA4 et Meta mesureront **moins de visiteurs** (une partie refusera). C'est norma
 - **Médiateur** : adhérer, puis donner le nom, le site et l'adresse DU MÉDIATEUR à la session du repo (une ligne dans `lib/legal.js`). Tant que c'est vide, les CGU disent seulement qu'un médiateur peut être saisi : l'obligation n'est pas remplie.
 - **Rétractation** : il n'y a pas de case à cocher au paiement, seulement la mention près du bouton, pour ne pas freiner le paiement. Risque restant : un parent qui se rétracte après un cours fait pendant les 14 jours pourrait ne rien devoir. Pour un risque nul, il faut une case obligatoire avant « Payer » (petit ticket).
 - **Zone grise assumée** : la source d'arrivée (utm, référent) reste gardée 90 jours sans accord et écrite sur le compte à l'inscription. Elle sert seulement à nos statistiques internes et figure sur `/cookies`. Pour être strict à 100 %, il faudrait la mettre derrière l'accord « mesure », et on perdrait alors l'origine des inscrits qui refusent.
+
+- **DÉCIDÉ (Joseph, 26/11) : on garde la mention seule, pas de case obligatoire.** Rien à coder.

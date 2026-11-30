@@ -7,7 +7,7 @@ export default function CoursMaths() {
       description="Trouvez un professeur de mathematiques en Martinique, Guadeloupe, Guyane et DOM-TOM. Cours en visio ou a domicile, paiement securise, essai gratuit disponible."
       urlPath="/cours-maths"
       heading="Cours de Maths particuliers"
-      subheading="Des professeurs de mathematiques certifies dans toute la Caraibe et les DOM-TOM."
+      subheading="Des professeurs de mathematiques pour les familles de la Caraïbe et des DOM, en visio ou à domicile."
       island="Caraibe"
       subject="Mathematiques"
       islandDescription="Les mathematiques sont la matiere decisive au brevet et au baccalaureat. Que vous soyez en Martinique, en Guadeloupe, en Guyane, a la Reunion ou en France metropolitaine, EduKaraib vous met en relation avec un professeur de maths qualifie. Cours en visioconference ou a domicile selon votre localisation. Du CP au BAC, tous niveaux."
@@ -22,7 +22,7 @@ export default function CoursMaths() {
         },
         {
           q: 'Les cours de maths sont-ils adaptes au programme local ?',
-          a: "Oui. Nos professeurs connaissent les programmes des Academies de Martinique, Guadeloupe, Guyane et de la Reunion, ainsi que le programme metropolitain.",
+          a: "Le programme est national : il est le même dans les DOM et dans l'Hexagone. Indiquez la classe et l'échéance (contrôle, brevet, bac) dans le questionnaire : on vous propose un professeur qui enseigne à ce niveau.",
         },
         {
           q: 'Y a-t-il un essai gratuit pour les cours de maths ?',

@@ -3,6 +3,7 @@ import { adminDb, rawBody } from './_firebaseAdmin.mjs';
 import { Resend } from 'resend';
 import { captureError } from './_sentry.mjs';
 import { sendCapiEvent, capiAutorise } from './_metaCapi.mjs';
+import { estCodeNoel, idUsageNoel } from './_promoNoel.mjs';
 import { PARTNERS_COLLECTION, PARTNER_USAGES_COLLECTION, linkFamilyToPartner } from './_partners.mjs';
 import { tagType } from './_suiviEmails.mjs';
 import { dateHeureLongue } from './_fuseaux.mjs';
@@ -237,6 +238,18 @@ async function markPaymentHeldAndUpdateLesson(refs, metadata) {
       });
     } catch (e) {
       console.warn('[webhook] coupon update failed:', docId, e?.message);
+    }
+  }
+
+  // 3 bis) NOEL26 (30/11/2026) : une fois par famille, noté au paiement (pas au clic)
+  if (estCodeNoel(md.promo_code) && payerUid) {
+    try {
+      await adminDb.collection('promo_usages').doc(idUsageNoel(payerUid)).set({
+        code: String(md.promo_code).toUpperCase(), payer_uid: String(payerUid),
+        lesson_id: String(lessonId), payment_id: paymentDocId || null, used_at: new Date(),
+      }, { merge: true });
+    } catch (e) {
+      console.warn('[webhook] promo usage failed:', e?.message);
     }
   }
 

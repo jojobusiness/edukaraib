@@ -336,7 +336,8 @@ export const urlGuide = (slug) => `${SITE}/guides/${slug}`;
 /** Lien suivi : chaque visite venue d'un guide se lit dans l'admin (acquisition). */
 export const lienGuide = (g) => {
   const utm = `utm_source=guide&utm_medium=seo&utm_campaign=${encodeURIComponent(g.slug)}`;
-  return g.cta === 'methode' ? `/methode?${utm}` : `/search?${utm}`;
+  // 30/11/2026 : le questionnaire du parent plutôt qu'une liste de profils
+  return g.cta === 'methode' ? `/methode?${utm}` : `/trouver-un-prof?${utm}`;
 };
 
 /** JSON-LD Article + FAQPage (lu par les moteurs et les assistants). */

@@ -5,10 +5,10 @@ export default function CoursFrancaisGuyane() {
   return (
     <SEOLocalPage
       title="Cours de Français en Guyane en ligne"
-      description="Trouvez un professeur de français en Guyane. Cours particuliers en visio, paiement sécurisé, profs certifiés. Adaptés au programme de l'Académie de Guyane."
+      description="Trouvez un professeur de français en Guyane. Cours particuliers en visio, paiement sécurisé, tarif affiché avant de réserver."
       urlPath="/cours-francais-guyane"
       heading="Cours de Français en Guyane"
-      subheading="Professeurs de français certifiés disponibles en visio depuis Cayenne, Saint-Laurent ou Kourou."
+      subheading="Des professeurs de français disponibles en visio depuis Cayenne, Saint-Laurent ou Kourou."
       island="Guyane"
       subject="Français"
       islandDescription="Le français est la matière fondamentale qui conditionne la réussite dans toutes les autres disciplines. En Guyane, où la diversité linguistique est grande, maîtriser le français écrit et oral est un enjeu crucial pour les élèves. EduKaraib permet aux familles de Cayenne, Saint-Laurent-du-Maroni, Kourou ou Saint-Georges de trouver des professeurs de français compétents, disponibles en visioconférence, spécialement formés pour accompagner les élèves du primaire jusqu'au Baccalauréat selon le programme de l'Académie de Guyane."
@@ -19,7 +19,7 @@ export default function CoursFrancaisGuyane() {
         },
         {
           q: 'Les cours sont-ils adaptés au programme de l\'Académie de Guyane ?',
-          a: "Oui. Nos professeurs de français connaissent les programmes officiels de l'Académie de Guyane, de la maternelle au Lycée. Ils préparent aux épreuves du DNB et du Bac.",
+          a: "Le programme est national : il est le même dans les DOM et dans l'Hexagone. Indiquez la classe et l'échéance (contrôle, brevet, bac) dans le questionnaire : on vous propose un professeur qui enseigne à ce niveau.",
         },
         {
           q: 'Un enfant non-francophone peut-il bénéficier de ces cours ?',

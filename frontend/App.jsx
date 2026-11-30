@@ -65,6 +65,8 @@ const PartnerHome = lazy(() => import('./pages/PartnerHome.jsx'));
 const PartnerSpace = lazy(() => import('./pages/PartnerSpace.jsx'));
 const PartnerProfile = lazy(() => import('./pages/PartnerProfile.jsx'));
 const CoursMathsMartinique = lazy(() => import('./pages/seo/CoursMathsMartinique'));
+const CoursMathsGuyane = lazy(() => import('./pages/seo/CoursMathsGuyane'));
+const TrouverUnProf = lazy(() => import('./pages/TrouverUnProf'));
 const CoursAnglaisGuadeloupe = lazy(() => import('./pages/seo/CoursAnglaisGuadeloupe'));
 const CoursFrancaisGuyane = lazy(() => import('./pages/seo/CoursFrancaisGuyane'));
 const CoursParticuliersMartinique = lazy(() => import('./pages/seo/CoursParticuliersMartinique'));
@@ -288,6 +290,8 @@ function App() {
 
             {/* SEO local */}
             <Route path="/cours-maths-martinique" element={<CoursMathsMartinique />} />
+            <Route path="/cours-maths-guyane" element={<CoursMathsGuyane />} />
+            <Route path="/trouver-un-prof" element={<TrouverUnProf />} />
             <Route path="/cours-anglais-guadeloupe" element={<CoursAnglaisGuadeloupe />} />
             <Route path="/cours-francais-guyane" element={<CoursFrancaisGuyane />} />
             <Route path="/cours-particuliers-martinique" element={<CoursParticuliersMartinique />} />

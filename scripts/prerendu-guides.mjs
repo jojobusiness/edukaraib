@@ -90,7 +90,8 @@ export function llmsTxt(locales = []) {
     ...GUIDES.map((g) => `- [${g.titre}](${urlGuide(g.slug)}): ${g.reponse}`),
     '',
     '## Pages',
-    `- [Trouver un professeur](${SITE}/search)`,
+    `- [Trouver le bon professeur en 2 minutes (questionnaire pour les parents)](${SITE}/trouver-un-prof)`,
+    `- [Tous les professeurs](${SITE}/search)`,
     `- [Réviser pour de vrai : la méthode gratuite](${SITE}/methode)`,
     ...locales.map((p) => `- [${p.heading || p.title}](${SITE}${p.urlPath})`),
     '',
@@ -128,8 +129,11 @@ export function prerendreGuides({ dossier = 'dist' } = {}) {
       const locales = pagesLocales();
       for (const p of locales) {
         ecrire(p.urlPath.replace(/^\//, ''), enTete({ title: `${p.title} | EduKaraib`, description: p.description, url: `${SITE}${p.urlPath}` }),
-          `<main style="${STYLE}"><h1>${ech(p.heading)}</h1><p>${ech(p.subheading)}</p><p><a href="/search">Trouver un professeur</a> · <a href="/guides">Guides</a></p></main>`);
+          `<main style="${STYLE}"><h1>${ech(p.heading)}</h1><p>${ech(p.subheading)}</p><p><a href="/trouver-un-prof">Trouver le bon prof en 2 minutes</a> · <a href="/search">Tous les professeurs</a> · <a href="/guides">Guides</a></p></main>`);
       }
+      // /trouver-un-prof (30/11/2026) : page d'arrivée des pubs et de la presse
+      ecrire('trouver-un-prof', enTete({ title: 'Trouver le bon prof pour votre enfant en 2 minutes | EduKaraib', description: 'Classe, matière, visio ou domicile, lieu, échéance : le professeur qui correspond à votre enfant, avec son tarif et ses prochains créneaux.', url: `${SITE}/trouver-un-prof` }),
+        `<main style="${STYLE}"><h1>Votre enfant a décroché ce trimestre ?</h1><p>En 2 minutes, on vous propose le prof qui lui correspond : classe, matière, visio ou domicile, lieu et échéance. Guyane, Martinique, Guadeloupe, La Réunion, Afrique francophone.</p><p><a href="/search">Tous les professeurs</a> · <a href="/guides">Guides</a></p></main>`);
       writeFileSync(join(dossier, 'llms.txt'), llmsTxt(locales));
       console.log(`prerendu : ${GUIDES.length} guides + index + ${locales.length} pages locales + llms.txt`);
     },

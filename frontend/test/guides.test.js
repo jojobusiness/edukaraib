@@ -64,7 +64,7 @@ describe('guides publics', () => {
       expect(jsonLdGuide(g).map((j) => j['@type'])).toEqual(['Article', 'FAQPage']);
     }
     const locales = pagesLocales();
-    expect(locales.length).toBe(11);
+    expect(locales.length).toBe(12); // + /cours-maths-guyane (30/11/2026)
     const llms = llmsTxt(locales);
     for (const g of GUIDES) expect(llms).toContain(`/guides/${g.slug}`);
     expect(llms).toContain('/cours-particuliers-guyane');

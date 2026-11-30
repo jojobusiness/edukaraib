@@ -15,6 +15,7 @@ import DashboardLayout from '../components/DashboardLayout';
 import RefundRequestModal from '../components/RefundRequestModal';
 import fetchWithAuth from '../utils/fetchWithAuth';
 import { getCampaignCode } from '../lib/bacCampaign';
+import { promoMemorisee, messagePromo } from '../lib/promo';
 import { toast } from 'sonner';
 import { requeteMesCours, concerneUnDe } from '../lib/mesCours';
 import { pubAcceptee } from '../lib/consentement';
@@ -198,9 +199,9 @@ export default function StudentPayments() {
   const [refundingId, setRefundingId] = useState(null);
   const [invoiceLoadingId, setInvoiceLoadingId] = useState(null);
   // Pré-rempli avec le code campagne (/bac?code=XXX) s'il existe — l'élève ne tape rien
-  const [couponCode, setCouponCode] = useState(() => getCampaignCode() || '');
+  const [couponCode, setCouponCode] = useState(() => getCampaignCode() || promoMemorisee() || '');
   const [couponError, setCouponError] = useState('');
-  const [couponValid, setCouponValid] = useState(() => !!getCampaignCode());
+  const [couponValid, setCouponValid] = useState(() => !!(getCampaignCode() || promoMemorisee()));
   const teacherCacheRef = useRef(new Map());
   const [uid, setUid] = useState(auth.currentUser?.uid || null);
 
@@ -395,6 +396,9 @@ export default function StudentPayments() {
       setCouponValid(false);
     } else if (e.message?.includes('COUPON_EXPIRED')) {
       setCouponError('Code expiré');
+      setCouponValid(false);
+    } else if (messagePromo(e.message)) {
+      setCouponError(messagePromo(e.message));
       setCouponValid(false);
     } else {
       toast.error(e.message || 'Impossible de démarrer le paiement.');

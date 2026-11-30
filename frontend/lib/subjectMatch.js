@@ -57,7 +57,8 @@ const SYNONYMES = {
   // humaines ». Sans ce jeton elle n'était pas trouvée par Économie-Droit alors
   // qu'elle couvre la matière ET qu'elle est la mieux dotée en créneaux.
   'economie droit': ['economie', 'droit', 'management', 'marketing', 'ressources humaines', '=rh'],
-  'informatique': ['informatique', 'bureautique', 'numerique'],
+  // '=nsi' (30/11/2026) : Anamaria écrit « NSI, Python », sans le mot « informatique »
+  'informatique': ['informatique', 'bureautique', 'numerique', '=nsi', 'python', 'programmation'],
   'creole': ['creole'],
   'musique': ['musique'],
   'aide aux devoirs': ['aide aux devoirs', 'soutien', 'primaire', 'college', 'methodologie'],

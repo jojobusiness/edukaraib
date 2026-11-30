@@ -4,10 +4,10 @@ export default function CoursAnglaisMartinique() {
   return (
     <SEOLocalPage
       title="Cours d'Anglais en Martinique en ligne"
-      description="Trouvez un professeur d'anglais en Martinique. Cours particuliers en visio, paiement securise, profs certifies. Pack 5h et 10h disponibles."
+      description="Trouvez un professeur d'anglais en Martinique. Cours particuliers en visio, paiement sécurisé, tarif affiché avant de réserver. Pack 5h et 10h disponibles."
       urlPath="/cours-anglais-martinique"
       heading="Cours d'Anglais en Martinique"
-      subheading="Des professeurs certifies, des cours en visio depuis chez vous. Paiement securise en 3 fois."
+      subheading="Des professeurs particuliers en visio ou à domicile, le tarif affiché avant de réserver. Paiement sécurisé, en 3 fois possible."
       island="Martinique"
       subject="Anglais"
       islandDescription="L'anglais est une matiere cle au brevet et au baccalaureat en Martinique. La maitrise de l'anglais ouvre aussi des portes pour les etudes a l'etranger et les carrieres dans le tourisme ou le commerce international. EduKaraib met en relation les familles martiniquaises avec des professeurs d'anglais diplomes, disponibles en visioconference depuis Fort-de-France, Le Lamentin ou n'importe quelle commune de l'ile."
@@ -18,7 +18,7 @@ export default function CoursAnglaisMartinique() {
         },
         {
           q: "Les cours d'anglais sont-ils adaptes au programme martiniquais ?",
-          a: "Oui. Nos professeurs connaissent le programme de l'Academie de Martinique pour l'anglais, de la 6eme jusqu'au BAC. Ils preparent aussi aux examens de certification comme le TOEFL et IELTS.",
+          a: "Le programme est national : il est le même dans les DOM et dans l'Hexagone. Indiquez la classe et l'échéance (contrôle, brevet, bac) dans le questionnaire : on vous propose un professeur qui enseigne à ce niveau.",
         },
         {
           q: "Mon enfant peut-il avoir des cours d'anglais en visio en Martinique ?",

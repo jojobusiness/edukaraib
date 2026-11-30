@@ -5,7 +5,7 @@ export default function CoursParticuliersGuadeloupe() {
   return (
     <SEOLocalPage
       title="Cours particuliers en Guadeloupe — Soutien scolaire en ligne"
-      description="Cours particuliers en Guadeloupe : professeurs certifiés pour toutes les matières. Visio, paiement en 3x, packs 5h et 10h. EduKaraib, la référence du soutien scolaire aux Antilles."
+      description="Cours particuliers en Guadeloupe : des professeurs particuliers selon les matières proposées. Visio, paiement en 3x, packs 5h et 10h. EduKaraib, cours particuliers aux Antilles."
       urlPath="/cours-particuliers-guadeloupe"
       heading="Cours particuliers en Guadeloupe"
       subheading="Trouvez le professeur idéal pour votre enfant en Guadeloupe — toutes matières, tous niveaux, en visio."

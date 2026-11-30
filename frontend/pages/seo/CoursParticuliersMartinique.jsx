@@ -5,13 +5,13 @@ export default function CoursParticuliersMartinique() {
   return (
     <SEOLocalPage
       title="Cours particuliers en Martinique — Soutien scolaire en ligne"
-      description="Cours particuliers en Martinique : trouvez un professeur certifié pour toutes les matières. Visio, paiement sécurisé en 3x, packs 5h et 10h. EduKaraib, la plateforme scolaire des Antilles."
+      description="Cours particuliers en Martinique : trouvez un professeur particulier. Visio, paiement sécurisé en 3x, packs 5h et 10h. EduKaraib, cours particuliers aux Antilles."
       urlPath="/cours-particuliers-martinique"
       heading="Cours particuliers en Martinique"
       subheading="Trouvez le professeur idéal pour votre enfant en Martinique — toutes matières, tous niveaux, en visio."
       island="Martinique"
       subject={null}
-      islandDescription="En Martinique, trouver un bon professeur particulier peut être difficile, surtout dans les zones rurales loin de Fort-de-France. EduKaraib résout ce problème en proposant une plateforme de mise en relation entre familles martiniquaises et professeurs qualifiés, avec des cours dispensés entièrement en visioconférence. Que vous habitiez au François, à Sainte-Marie, à Rivière-Pilote ou au Marin, vos enfants peuvent bénéficier des meilleurs professeurs de l'île depuis chez vous. Notre plateforme couvre toutes les matières scolaires, de la 6ème au Baccalauréat, avec des professeurs certifiés et évalués par les familles."
+      islandDescription="En Martinique, trouver un bon professeur particulier peut être difficile, surtout dans les zones rurales loin de Fort-de-France. EduKaraib résout ce problème en proposant une plateforme de mise en relation entre familles martiniquaises et professeurs qualifiés, avec des cours dispensés entièrement en visioconférence. Que vous habitiez au François, à Sainte-Marie, à Rivière-Pilote ou au Marin, vos enfants peuvent bénéficier des meilleurs professeurs de l'île depuis chez vous. Notre plateforme propose des professeurs de la 6ème au Baccalauréat, selon les matières de chacun, évalués par les familles après un cours."
       faq={[
         {
           q: 'Combien coûtent les cours particuliers en Martinique ?',

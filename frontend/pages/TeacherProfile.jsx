@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { auth, db } from '../lib/firebase';
 import {
   doc, getDoc, collection, query, where, getDocs, addDoc, updateDoc,
@@ -827,6 +827,19 @@ export default function TeacherProfile() {
   // bouton Réserver ouvrait un calendrier vide (dernière semaine de Fawzi : mars).
   // 16/11/2026 : horaires habituels + semaines particulières à venir (api/_dispos.mjs)
   const availableSlots = useMemo(() => creneauxRecurrents(teacher?.availability || {}), [teacher]);
+
+  // ?reserver=1 (questionnaire du parent, 30/11/2026) : on arrive pour réserver,
+  // le calendrier s'ouvre tout seul (une fois), au lieu d'un 2e clic sur « Réserver ».
+  const [paramsReserver, setParamsReserver] = useSearchParams();
+  const reserverDemande = paramsReserver.get('reserver') === '1';
+  useEffect(() => {
+    if (!reserverDemande || !teacher || !auth.currentUser || isOwnProfile || isTeacherUser || !availableSlots.length) return;
+    setTrialMode(false);
+    setShowBooking(true);
+    const p = new URLSearchParams(paramsReserver);
+    p.delete('reserver');
+    setParamsReserver(p, { replace: true });
+  }, [reserverDemande, teacher, availableSlots.length, isOwnProfile, isTeacherUser, paramsReserver, setParamsReserver]);
 
   const handleSubscribe = async () => {
     if (!auth.currentUser) return navigate('/login');

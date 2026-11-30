@@ -7,6 +7,7 @@ import {
 } from '../_partners.mjs';
 import { fraisStripeEstimes } from '../_marge.mjs';
 import { tarifsDuProf, montantProfCents, maxCoursDuPack } from '../_tarifs.mjs';
+import { estCodeNoel, remiseNoel, idUsageNoel, PROMO_NOEL } from '../_promoNoel.mjs';
 
 // -- helpers lecture corps & num
 function readBody(req) {
@@ -247,6 +248,9 @@ export default async function handler(req, res) {
   let partnerCommissionCents = 0;
   let partnerCreateur = false;
   let partnerLink = false; // rattacher la famille au partenaire après paiement
+  let noelDemande = false;  // NOEL26 tapé (30/11/2026)
+  let promoCode = '';
+  const bienvenue = [];     // bons de bienvenue appliqués : NOEL26 les remplace
   let clientIp =
     req.headers['x-forwarded-for']?.split(',')[0]?.trim() ||
     req.socket?.remoteAddress ||
@@ -309,6 +313,8 @@ export default async function handler(req, res) {
       if (!rawCode || typeof rawCode !== 'string') continue;
       const code = normalizePartnerCode(rawCode);
       if (appliedCouponCodes.includes(code)) continue;
+      // Code public de Noël : jugé après les partenaires (non cumulable avec eux)
+      if (estCodeNoel(code)) { noelDemande = true; continue; }
 
       const partnerSnap = await adminDb
         .collection(PARTNERS_COLLECTION)
@@ -350,9 +356,11 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'COUPON_EXPIRED', code });
       }
 
-      couponDiscountCents += Math.round((coupon.discount_eur || 0) * 100);
+      const cents = Math.round((coupon.discount_eur || 0) * 100);
+      couponDiscountCents += cents;
       couponDocIds.push(couponDoc.id);
       appliedCouponCodes.push(code);
+      if (coupon.type === 'welcome' || /^BIENVENUE-/.test(code)) bienvenue.push({ id: couponDoc.id, code, cents });
     }
 
   }
@@ -374,6 +382,26 @@ export default async function handler(req, res) {
         break;
       }
     }
+  }
+
+  // 4) NOEL26 (30/11/2026) : une fois par famille, 1er cours ou pack, jusqu'au 03/01/2027.
+  //    Il REMPLACE le bon de bienvenue de ce paiement (le bon reste utilisable plus tard).
+  if (noelDemande) {
+    const [usage, payes] = await Promise.all([
+      adminDb.collection('promo_usages').doc(idUsageNoel(payerUid)).get(),
+      packMode ? null : adminDb.collection('payments')
+        .where('payer_uid', '==', payerUid).where('status', 'in', ['held', 'released']).limit(1).get(),
+    ]);
+    const r = remiseNoel({ packMode, dejaPaye: !!payes && !payes.empty, dejaUtilise: usage.exists, avecPartenaire: !!partnerUid });
+    if (!r.ok) return res.status(400).json({ error: r.raison, code: PROMO_NOEL.code });
+    for (const b of bienvenue) {
+      couponDiscountCents -= b.cents;
+      couponDocIds = couponDocIds.filter((id) => id !== b.id);
+      appliedCouponCodes = appliedCouponCodes.filter((c) => c !== b.code);
+    }
+    couponDiscountCents += r.cents;
+    appliedCouponCodes.push(PROMO_NOEL.code);
+    promoCode = PROMO_NOEL.code;
   }
 
   if (couponDiscountCents > 0) {
@@ -434,6 +462,7 @@ export default async function handler(req, res) {
     client_ip: clientIp,
     // Accord « publicité » du bandeau cookies : sans lui, l'achat n'est PAS signalé à Meta (26/11/2026)
     consent_pub: body.consentPub === true ? '1' : '0',
+    promo_code: promoCode, // le webhook note l'usage : une fois par famille
   };
 
   let session;
