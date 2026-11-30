@@ -36,6 +36,11 @@ export function remiseNoel({ maintenant = Date.now(), packMode = false, dejaPaye
   return { ok: true, cents: packMode ? PROMO_NOEL.remisePackCents : PROMO_NOEL.remiseCoursCents };
 }
 
+/** Remboursement TOTAL d'un paiement fait avec NOEL26 : la famille peut le réutiliser. */
+export function promoARendre(pay, refundAmountEur) {
+  return estCodeNoel(pay?.promo_code) && !!pay?.payer_uid && Number(refundAmountEur) >= Number(pay.gross_eur || 0) - 0.005;
+}
+
 /** Message affiché à la famille pour chaque refus. */
 export const MESSAGES_PROMO = {
   PROMO_EXPIREE: 'L’offre de Noël est terminée.',

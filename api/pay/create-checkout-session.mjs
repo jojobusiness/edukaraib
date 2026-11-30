@@ -516,6 +516,8 @@ export default async function handler(req, res) {
     // Partenaire crédité sur ce paiement : un remboursement lui retire sa part
     partner_uid: partnerUid || null,
     partner_commission_eur: partnerUid ? partnerCommissionCents / 100 : 0,
+    // NOEL26 : un remboursement total le rend à la famille (refund.mjs)
+    promo_code: promoCode || null,
   }, { merge: true });
 
   return res.json(couponIgnored.length ? { url: session.url, couponIgnored } : { url: session.url });

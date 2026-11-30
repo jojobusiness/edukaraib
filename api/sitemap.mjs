@@ -5,6 +5,9 @@ import { GUIDES_SLUGS } from '../frontend/data/guidesSlugs.js';
 const STATIC_URLS = [
   { loc: 'https://www.edukaraib.com/', changefreq: 'weekly', priority: '1.0' },
   { loc: 'https://www.edukaraib.com/search', changefreq: 'daily', priority: '0.9' },
+  // Questionnaire du parent + page maths Guyane (30/11/2026)
+  { loc: 'https://www.edukaraib.com/trouver-un-prof', changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://www.edukaraib.com/cours-maths-guyane', changefreq: 'monthly', priority: '0.85' },
   { loc: 'https://www.edukaraib.com/cours-particuliers-martinique', changefreq: 'monthly', priority: '0.85' },
   { loc: 'https://www.edukaraib.com/cours-particuliers-guadeloupe', changefreq: 'monthly', priority: '0.85' },
   { loc: 'https://www.edukaraib.com/cours-particuliers-guyane', changefreq: 'monthly', priority: '0.85' },
@@ -29,6 +32,8 @@ const STATIC_URLS = [
   { loc: 'https://www.edukaraib.com/contact', changefreq: 'monthly', priority: '0.6' },
   { loc: 'https://www.edukaraib.com/cgu', changefreq: 'yearly', priority: '0.3' },
   { loc: 'https://www.edukaraib.com/privacy', changefreq: 'yearly', priority: '0.3' },
+  { loc: 'https://www.edukaraib.com/mentions-legales', changefreq: 'yearly', priority: '0.3' },
+  { loc: 'https://www.edukaraib.com/cookies', changefreq: 'yearly', priority: '0.3' },
 ];
 
 const BLOG_URLS = blogPosts.map(p => ({

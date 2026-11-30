@@ -11,6 +11,7 @@ import { PARTNERS_COLLECTION } from './_partners.mjs';
 import { captureError } from './_sentry.mjs';
 import { Resend } from 'resend';
 import { tagType } from './_suiviEmails.mjs';
+import { idUsageNoel, promoARendre } from './_promoNoel.mjs';
 
 function readBody(req) {
   try {
@@ -263,6 +264,11 @@ async function cancelPartnerCommission(pay, refundAmountEur) {
 async function finalizeRefundSideEffects({ requestId, pay, adminUid, refundAmountEur, reason }) {
   await cancelPartnerCommission(pay, refundAmountEur)
     .catch((e) => console.warn('[refund] partner commission update failed:', e?.message));
+
+  if (promoARendre(pay, refundAmountEur)) {
+    await adminDb.collection('promo_usages').doc(idUsageNoel(pay.payer_uid)).delete()
+      .catch((e) => console.warn('[refund] promo usage release failed:', e?.message));
+  }
 
   if (requestId) {
     await adminDb.collection('refund_requests').doc(String(requestId)).set({

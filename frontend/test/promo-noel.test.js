@@ -130,3 +130,19 @@ describe('NOEL26 (module pur)', () => {
     expect(messagePromo('COUPON_INVALID_OR_USED')).toBeNull();
   });
 });
+
+describe('NOEL26 rendu après un remboursement', () => {
+  it('total → rendu ; partiel ou sans NOEL26 → gardé', async () => {
+    const { promoARendre } = await import('../../api/_promoNoel.mjs');
+    const pay = { promo_code: 'NOEL26', payer_uid: 'parent1', gross_eur: 30 };
+    expect(promoARendre(pay, 30)).toBe(true);
+    expect(promoARendre(pay, 10)).toBe(false);
+    expect(promoARendre({ ...pay, promo_code: null }, 30)).toBe(false);
+  });
+
+  it('le paiement en attente garde le code utilisé (pour pouvoir le rendre)', async () => {
+    seed();
+    await payer(['NOEL26']);
+    expect(h.state.store.payments.cs_test_1.promo_code).toBe('NOEL26');
+  });
+});
