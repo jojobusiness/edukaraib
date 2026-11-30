@@ -15,6 +15,7 @@ import { getAcquisitionRecord } from '../lib/acquisition';
 import { envoyerVisite } from '../lib/visites';
 import { memoriserPromoNoel } from '../lib/promo';
 import { lienWhatsapp } from '../lib/contact';
+import { setChatDraft } from '../lib/bacCampaign';
 
 // Questionnaire du parent (PLAN_QUESTIONNAIRE_PARENT_30-11-2026).
 // 5 questions, une par écran, puis 1 prof mis en avant + 2 autres au plus.
@@ -56,8 +57,10 @@ function Choix({ options, valeur, onChoisir, colonnes = 2 }) {
 
 function CarteProf({ p, enAvant, tz, resume }) {
   const connecte = !!auth.currentUser;
-  const cible = `/profils/${p.id}?reserver=1`;
-  const lienReserver = connecte ? cible : `/register?express=1&role=parent&next=${encodeURIComponent(cible)}`;
+  // Prof sans créneau utile (30/11/2026) : on lui écrit, il propose un horaire.
+  const cible = p.reservable ? `/profils/${p.id}?reserver=1` : `/chat/${p.id}`;
+  const lienAction = connecte ? cible : `/register?express=1&role=parent&next=${encodeURIComponent(cible)}`;
+  const brouillon = `Bonjour, je cherche des cours pour mon enfant (${resume}). Quelles sont vos disponibilités pour un premier cours ?`;
   const lieu = p.local
     ? `Prof en ${p.territoireProf}${p.ville ? ` · ${p.ville}` : ''}`
     : p.territoireProf ? `En visio · prof en ${p.territoireProf}` : 'En visio';
@@ -77,17 +80,28 @@ function CarteProf({ p, enAvant, tz, resume }) {
           </p>
         </div>
       </div>
-      <p className="mt-3 text-sm text-gray-700">
-        <CalendarClock className="mr-1 inline h-4 w-4" />
-        Prochains créneaux : {p.prochains.map((i) => libelleCreneau(i, tz)).join(', ')}
-      </p>
+      {p.reservable ? (
+        <p className="mt-3 text-sm text-gray-700">
+          <CalendarClock className="mr-1 inline h-4 w-4" />
+          Prochains créneaux : {p.prochains.map((i) => libelleCreneau(i, tz)).join(', ')}
+        </p>
+      ) : (
+        <p className="mt-3 text-sm text-gray-700">
+          <CalendarClock className="mr-1 inline h-4 w-4" />
+          Pas d’horaire en ligne pour l’instant : écrivez-lui, il vous propose un créneau.
+        </p>
+      )}
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
         <Link
-          to={lienReserver}
-          onClick={() => compter('reserver')}
+          to={lienAction}
+          onClick={() => {
+            if (p.reservable) return compter('reserver');
+            setChatDraft(brouillon);
+            compter('contacter-prof');
+          }}
           className="flex-1 rounded-xl bg-primary px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-primary-dark"
         >
-          Réserver un 1ᵉʳ cours
+          {p.reservable ? 'Réserver un 1ᵉʳ cours' : 'Contacter ce prof'}
         </Link>
         <a
           href={lienWhatsapp(`Bonjour, j'ai fait le questionnaire EduKaraib (${resume}). Le prof proposé : ${p.nom}. J'ai une question avant de réserver :`)}

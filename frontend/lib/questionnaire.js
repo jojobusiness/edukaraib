@@ -2,15 +2,17 @@
 // Pur (aucun appel réseau) : la page passe les profils publics déjà chargés.
 //
 // Règles (décisions du 30/11) :
-//   - seulement des profs RÉSERVABLES (même règle que tout le site) et qui
-//     enseignent la matière ; jamais le compte prof de Joseph ;
+//   - TOUS les profs qui enseignent la matière (décision de Joseph, 30/11 après-midi) :
+//     un prof sans créneau (ou sans créneau à une heure utile) est proposé quand
+//     même, avec « Contacter ce prof » à la place des créneaux (`reservable: false`).
+//     Seuls sont écartés : le profil masqué par le prof lui-même, un tarif absent
+//     pour le mode demandé, et le compte prof de Joseph ;
 //   - un niveau déclaré qui ne couvre pas la classe exclut le prof ;
 //   - « local » seulement si le territoire du prof est SÛR (fuseau de ses dispos) :
 //     on ne promet jamais « près de chez vous » sur la foi d'une ville seule (D1) ;
 //   - à domicile en Guyane : même zone (Saint-Laurent n'est pas « près » de Cayenne) ;
 //   - le prix montré est celui que paie la famille : tarif du prof + 10 €/h.
 import { subjectMatches } from './subjectMatch';
-import { estReservable } from './offreProf';
 import { tarifsDuProf } from '../../api/_tarifs.mjs';
 import { heuresLe, fuseauDispos, aujourdhui } from '../../api/_dispos.mjs';
 import { instantLocal, ajouterJours, fuseauValide, partiesLocales } from '../../api/_fuseaux.mjs';
@@ -83,7 +85,7 @@ export function choisirProfs(profils, reponses, { maintenant = Date.now(), tzVis
   const candidats = [];
   for (const p of profils || []) {
     if (!p?.id || EXCLUS_SUGGESTIONS.has(p.id) || p.role !== 'teacher') continue;
-    if (!estReservable({ profil: p, nbAvis: Number(p.reviewsCount) || 0 })) continue;
+    if (p.offer_enabled === false) continue; // masqué par le prof lui-même
     if (!subjectMatches(matiere.requete, texteMatieres(p))) continue;
 
     const niveaux = Array.isArray(p.teaching_levels) ? p.teaching_levels : [];
@@ -107,16 +109,17 @@ export function choisirProfs(profils, reponses, { maintenant = Date.now(), tzVis
     if (!modeRetenu) continue;
 
     const prochains = prochainsCreneaux(p.availability, { n: 2, maintenant, tzVisiteur: tz, cycle: classe.cycle });
-    if (!prochains.length) continue;
+    const reservable = prochains.length > 0;
 
     const nbAvis = Number(p.reviewsCount) || 0;
-    const score = (local ? 30 : 0)
+    const score = (reservable ? 30 : 0) // réservable tout de suite : devant, à égalité
+      + (local ? 30 : 0)
       + (niveaux.length ? 20 : 0)
       + (modeRetenu === 'domicile' ? 10 : 0)
       + Math.min(10, nbAvis * 2)
       + (p.avatarUrl ? 5 : 0)
       // Le plus tôt disponible passe devant à égalité (jusqu'à 7 points sur une semaine)
-      + Math.max(0, 7 - Math.floor((prochains[0].getTime() - maintenant) / 86400000));
+      + (reservable ? Math.max(0, 7 - Math.floor((prochains[0].getTime() - maintenant) / 86400000)) : 0);
 
     const prixProf = modeRetenu === 'visio' ? prixVisio : prixDomicile;
     candidats.push({
@@ -132,6 +135,7 @@ export function choisirProfs(profils, reponses, { maintenant = Date.now(), tzVis
       note: Number(p.avgRating) || 0,
       niveaux,
       prochains,
+      reservable,
       score,
     });
   }

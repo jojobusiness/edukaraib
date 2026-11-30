@@ -17,9 +17,12 @@ const BASE = { classe: '3e', matiere: 'maths', mode: 'indifferent', territoire: 
 const ids = (liste) => liste.map((p) => p.id);
 
 describe('choix du prof', () => {
-  it('jamais le compte prof de Joseph, jamais un prof non réservable', () => {
-    const profils = [prof([...EXCLUS_SUGGESTIONS][0]), prof('sansCreneau', { availability: {} }), prof('masque', { offer_enabled: false }), prof('ok')];
-    expect(ids(choisirProfs(profils, BASE, { maintenant: MAINTENANT }))).toEqual(['ok']);
+  it('jamais le compte prof de Joseph ni un profil masqué ; le prof sans créneau est proposé à contacter, après', () => {
+    const profils = [prof([...EXCLUS_SUGGESTIONS][0]), prof('sansCreneau', { availability: {}, avatarUrl: null }), prof('masque', { offer_enabled: false }), prof('ok')];
+    const res = choisirProfs(profils, BASE, { maintenant: MAINTENANT });
+    expect(ids(res)).toEqual(['ok', 'sansCreneau']);
+    expect(res.map((p) => p.reservable)).toEqual([true, false]);
+    expect(res[1].prochains).toEqual([]);
   });
 
   it('un niveau déclaré qui ne couvre pas la classe exclut le prof', () => {
@@ -51,9 +54,11 @@ describe('choix du prof', () => {
     expect(p.prixParent).toBe(45);
   });
 
-  it('prof à La Réunion dont les heures tombent la nuit en Guyane : écarté pour un collégien', () => {
+  it('prof à La Réunion dont les heures tombent la nuit en Guyane : aucun créneau proposé, « à contacter »', () => {
     const reunion = prof('reunion', { availability: { modele: SOIRS, fuseau: 'Indian/Reunion' } });
-    expect(choisirProfs([reunion], { ...BASE, mode: 'visio' }, { maintenant: MAINTENANT })).toEqual([]);
+    const [p] = choisirProfs([reunion], { ...BASE, mode: 'visio' }, { maintenant: MAINTENANT });
+    expect(p.reservable).toBe(false);
+    expect(p.prochains).toEqual([]);
   });
 
   it('matière : « Maths » trouve « Mathématiques », NSI trouve « Informatique »', () => {
@@ -153,5 +158,23 @@ describe('écran du questionnaire', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Seconde' }));
     fireEvent.click(screen.getByRole('button', { name: /À domicile/ })); // la matière est déjà fixée par la page
     expect(screen.getByText('Dans quelle commune ?')).toBeTruthy();
+  });
+});
+
+describe('prof sans créneau (décision du 30/11 après-midi)', () => {
+  it('la carte propose « Contacter ce prof » au lieu des créneaux', async () => {
+    const { getDocs } = await import('firebase/firestore');
+    getDocs.mockResolvedValueOnce({ docs: [{ id: 'profSansCreneau', data: () => { const { id: _id, ...d } = prof('x', { availability: {}, fullName: 'Prof Sans Créneau' }); return d; } }] });
+    render(<MemoryRouter><QuestionnaireParent /></MemoryRouter>);
+    fireEvent.click(screen.getByRole('button', { name: '3ᵉ' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Maths' }));
+    fireEvent.click(screen.getByRole('button', { name: /En visio/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Guyane' }));
+    fireEvent.click(screen.getByRole('button', { name: /Pas d’échéance précise/ }));
+    await waitFor(() => expect(screen.getByText('Prof Sans Créneau')).toBeTruthy());
+    const lien = screen.getByRole('link', { name: 'Contacter ce prof' });
+    // connecté : /chat/<uid> ; sinon inscription « parent » qui ramène à la conversation
+    expect(lien.getAttribute('href')).toMatch(/^\/chat\/profSansCreneau$|role=parent.*%2Fchat%2FprofSansCreneau/);
+    expect(screen.getByText(/Pas d’horaire en ligne pour l’instant/)).toBeTruthy();
   });
 });

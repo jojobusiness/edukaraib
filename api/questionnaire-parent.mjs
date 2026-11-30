@@ -90,7 +90,7 @@ function mailParent(demande, profs) {
   const bonjour = demande.contact.prenom ? `Bonjour ${ech(demande.contact.prenom)},` : 'Bonjour,';
   const cartes = profs.map((p) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e2e8f0">
 <strong>${ech(p.nom)}</strong>${p.prixParent ? ` · ${p.prixParent} €/h tout compris` : ''}<br/>
-<a href="${SITE}/profils/${ech(p.uid)}?utm_source=email&utm_medium=email&utm_campaign=questionnaire" style="color:#00804B;font-weight:700">Voir ses créneaux et réserver</a></td></tr>`).join('');
+<a href="${SITE}/profils/${ech(p.uid)}?utm_source=email&utm_medium=email&utm_campaign=questionnaire" style="color:#00804B;font-weight:700">Voir son profil, ses horaires, le contacter</a></td></tr>`).join('');
   const noel = promoNoelActive() ? `<p style="background:#fef9c3;padding:10px 14px;border-radius:8px">🎄 <strong>Offre de Noël</strong> : −5 € sur le 1ᵉʳ cours ou −20 € sur un pack, avec le code <strong>${PROMO_NOEL.code}</strong>, jusqu’au ${PROMO_NOEL.finAffichee}.</p>` : '';
   return `<div style="font-family:Arial,sans-serif;font-size:15px;color:#0f172a;line-height:1.6;max-width:540px">
 <p>${bonjour}</p>
